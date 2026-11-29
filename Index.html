@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Attrape la cible</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      text-align: center;
+      background: #1e1e2f;
+      color: white;
+    }
+    #zone {
+      position: relative;
+      width: 100vw;
+      height: 65vh;
+    }
+    #cible {
+      position: absolute;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: none;
+      background: #ff4d6d;
+      font-size: 32px;
+      display: none;
+    }
+    #start {
+      font-size: 22px;
+      padding: 12px 28px;
+      border-radius: 10px;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎯 Attrape la cible</h1>
+  <p>Score : <span id="score">0</span> | Temps : <span id="temps">15</span>s</p>
+
+  <div id="zone">
+    <button id="cible">🎯</button>
+  </div>
+
+  <button id="start">Jouer</button>
+
+  <script>
+    let score = 0;
+    let temps = 15;
+    let timer;
+
+    const cible = document.getElementById("cible");
+    const zone = document.getElementById("zone");
+
+    function deplacer() {
+      cible.style.left = Math.random() * (zone.clientWidth - 70) + "px";
+      cible.style.top = Math.random() * (zone.clientHeight - 70) + "px";
+    }
+
+    cible.onclick = function () {
+      score++;
+      document.getElementById("score").textContent = score;
+      deplacer();
+    };
+
+    document.getElementById("start").onclick = function () {
+      score = 0;
+      temps = 15;
+      document.getElementById("score").textContent = score;
+      document.getElementById("temps").textContent = temps;
+      cible.style.display = "block";
+      deplacer();
+
+      clearInterval(timer);
+      timer = setInterval(function () {
+        temps--;
+        document.getElementById("temps").textContent = temps;
+        if (temps <= 0) {
+          clearInterval(timer);
+          cible.style.display = "none";
+          alert("Fini ! Ton score : " + score);
+        }
+      }, 1000);
+    };
+  </script>
+</body>
+</html>
